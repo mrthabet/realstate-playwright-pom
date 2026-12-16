@@ -1,0 +1,24 @@
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+
+test('تسجيل الدخول بنجاح باستخدام POM', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
+  await loginPage.goto();
+  await expect(page).toHaveURL(/.*\/en\/login/);
+
+  await loginPage.login('admin@comp1.com', '123456789');
+
+  await expect(page).toHaveURL(/\/ar\/dashboard/);
+});
+test('فشل تسجيل الدخول عند إدخال بيانات خاطئة باستخدام POM', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
+  await loginPage.goto();
+  await expect(page).toHaveURL(/.*\/en\/login/);
+
+  await loginPage.login('wrong@example.com', 'WrongPass123!');
+
+  await expect(loginPage.errorMessage).toBeVisible();
+  await expect(page).toHaveURL(/.*\/en\/login/);
+});
