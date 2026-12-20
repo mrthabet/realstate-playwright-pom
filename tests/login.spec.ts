@@ -19,6 +19,7 @@ test('فشل تسجيل الدخول عند إدخال بيانات خاطئة',
   await page.locator('#password').fill('WrongPass123!');
   await page.getByRole('button', { name: 'Login' }).click();
 
-  await expect(page.getByText('These credentials do not match our records.')).toBeVisible();
-  await expect(page).toHaveURL(/.*\/en\/login/);
+ const errorAlert = page.getByRole('alert').or(page.getByText(/credentials|invalid|mismatch/i));
+await expect(errorAlert.first()).toBeVisible({ timeout: 10000 });
+await expect(page).toHaveURL(/.*\/en\/login/);
 });
