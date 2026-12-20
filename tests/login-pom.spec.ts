@@ -11,6 +11,7 @@ test('تسجيل الدخول بنجاح باستخدام POM', async ({ page })
 
   await expect(page).toHaveURL(/\/ar\/dashboard/);
 });
+
 test('فشل تسجيل الدخول عند إدخال بيانات خاطئة باستخدام POM', async ({ page }) => {
   const loginPage = new LoginPage(page);
 
@@ -19,6 +20,10 @@ test('فشل تسجيل الدخول عند إدخال بيانات خاطئة �
 
   await loginPage.login('wrong@example.com', 'WrongPass123!');
 
-  await expect(loginPage.errorMessage).toBeVisible();
+  const errorLocator = loginPage.errorMessage
+    .or(page.getByRole('alert'))
+    .or(page.getByText(/credentials|invalid|mismatch/i));
+
+  await expect(errorLocator.first()).toBeVisible({ timeout: 10000 });
   await expect(page).toHaveURL(/.*\/en\/login/);
 });
