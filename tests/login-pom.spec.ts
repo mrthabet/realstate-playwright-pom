@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 
-test('تسجيل الدخول بنجاح باستخدام POM', async ({ page }) => {
+test('@regression تسجيل الدخول بنجاح باستخدام POM', async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.goto();
@@ -12,7 +12,7 @@ test('تسجيل الدخول بنجاح باستخدام POM', async ({ page })
   await expect(page).toHaveURL(/\/(ar|en)\/dashboard/, { timeout: 15000 });
 });
 
-test('فشل تسجيل الدخول عند إدخال بيانات خاطئة باستخدام POM', async ({ page }) => {
+test('@regression فشل تسجيل الدخول عند إدخال بيانات خاطئة باستخدام POM', async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.goto();
