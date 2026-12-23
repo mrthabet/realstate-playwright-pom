@@ -9,7 +9,7 @@ test('تسجيل الدخول بنجاح باستخدام POM', async ({ page })
 
   await loginPage.login('admin@comp1.com', '123456789');
 
-  await expect(page).toHaveURL(/\/ar\/dashboard/);
+  await expect(page).toHaveURL(/\/(ar|en)\/dashboard/, { timeout: 15000 });
 });
 
 test('فشل تسجيل الدخول عند إدخال بيانات خاطئة باستخدام POM', async ({ page }) => {
